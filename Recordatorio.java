@@ -26,14 +26,22 @@ public class Recordatorio {
 
     @Override
     public String toString() {
-        // Implementar
-        return "";
+        String fechaS = f+"";
+        String horaS = hs+"";
+        String res = m+" @ "+fechaS +" "+horaS;
+        return res;
     }
 
     @Override
     public boolean equals(Object otro) {
-        // Implementar
-        return true;
+        boolean otroEsNull =(otro==null);
+        boolean claseDistinta = otro.getClass() != this.getClass();
+        if (otroEsNull || claseDistinta) {
+            return false;
+        }
+        Recordatorio otroRecordatorio = (Recordatorio) otro;
+        return (this.m == otroRecordatorio.m && this.hs.equals(otroRecordatorio.hs) && this.f.equals(otroRecordatorio.f));
     }
 
 }
+
