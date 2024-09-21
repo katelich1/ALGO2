@@ -1,64 +1,47 @@
 package aed;
 
-public class Fecha {
-    private int elDia;
-    private int elMes;
-    public Fecha(int dia, int mes) {
-        elDia = dia;
-        elMes = mes;
+public class Recordatorio {
+    private String m;
+    private Fecha f;
+    private Horario hs;
+
+    public Recordatorio(String mensaje, Fecha fecha, Horario horario) {
+        m = mensaje;
+        f=  new Fecha(fecha);
+        hs=  horario;
     }
 
-    public Fecha(Fecha fecha) {
-        Fecha nueva_fecha = new Fecha (fecha.elDia,fecha.elMes);
+    public Horario horario() {
+        return hs;
     }
 
-    public Integer dia() {
-        return elDia;
+    public Fecha fecha() {
+        Fecha copia = new Fecha(f); //fecha es modificable x la funcion incrementar dia, asi q la tengo q copiar por el tema de Aliasing
+        return copia;
     }
 
-    public Integer mes() {
-        return elMes;
-    }
-
-    public String toString() {
-        String d=elDia+"";
-        String m=elMes+"";
-        String res = d+"/"+m;
-        return res;
+    public String mensaje() {
+        return m;
     }
 
     @Override
-    public boolean equals(Object otra) {
-        boolean otraEsNull = (otra==null);
-        boolean claseDistinta = otra.getClass() != this.getClass();
-        if (otraEsNull || claseDistinta) {
+    public String toString() {
+        String fechaS = f+"";
+        String horaS = hs+"";
+        return m+" @ "+fechaS+" "+horaS;
+    }
+
+    @Override
+    public boolean equals(Object otro) {
+        boolean otroEsNull =(otro==null);
+        boolean claseDistinta = otro.getClass() != this.getClass();
+        if (otroEsNull || claseDistinta) {
             return false;
         }
-        Fecha otraFecha = (Fecha) otra;
-        return (this.elDia == otraFecha.elDia && this.elMes==otraFecha.elMes);
-    }
-
-    public void incrementarDia() {
-        if (elDia==diasEnMes(elMes)) {
-            elDia=1;
-            if (elMes==12) {
-                elMes=1;
-            } else {
-                elMes++;
-            }
-        } else {
-            elDia++;
-        }
-    }
-
-    private int diasEnMes(int mes) {
-        int dias[] = {
-                // ene, feb, mar, abr, may, jun
-                31, 28, 31, 30, 31, 30,
-                // jul, ago, sep, oct, nov, dic
-                31, 31, 30, 31, 30, 31
-        };
-        return dias[mes - 1];
+        Recordatorio otroRecordatorio = (Recordatorio) otro;
+        Fecha copia = new Fecha(f);
+        Fecha copia2 = new Fecha(otroRecordatorio.f);
+        return (this.m == otroRecordatorio.m && this.hs==otroRecordatorio.hs && this.copia==otroRecordatorio.copia2);
     }
 
 }
