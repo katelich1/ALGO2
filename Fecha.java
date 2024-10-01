@@ -14,11 +14,11 @@ public class Fecha {
     }
 
     public Integer dia() {
-        return elDia;
+        return this.elDia;
     }
 
     public Integer mes() {
-        return elMes;
+        return this.elMes;
     }
 
     public String toString() {
