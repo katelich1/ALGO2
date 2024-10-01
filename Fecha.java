@@ -40,15 +40,15 @@ public class Fecha {
     }
 
     public void incrementarDia() {
-        if (elDia==diasEnMes(elMes)) {
-            elDia=1;
-            if (elMes==12) {
-                elMes=1;
+        if (this.elDia==diasEnMes(this.elMes)) {
+            this.elDia=1;
+            if (this elMes==12) {
+                this.elMes=1;
             } else {
-                elMes++;
+                this.elMes++;
             }
         } else {
-            elDia++;
+            this.elDia++;
         }
     }
 
