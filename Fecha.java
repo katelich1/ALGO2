@@ -22,8 +22,8 @@ public class Fecha {
     }
 
     public String toString() {
-        String d=elDia+"";
-        String m=elMes+"";
+        String d=this.elDia+"";
+        String m=this.elMes+"";
         String res = d+"/"+m;
         return res;
     }
