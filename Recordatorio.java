@@ -12,7 +12,7 @@ public class Recordatorio {
     }
 
     public Horario horario() {
-        return hs;
+        return this hs;
     }
 
     public Fecha fecha() {
@@ -21,14 +21,14 @@ public class Recordatorio {
     }
 
     public String mensaje() {
-        return m;
+        return this.m;
     }
 
     @Override
     public String toString() {
-        String fechaS = f+"";
-        String horaS = hs+"";
-        String res = m+" @ "+fechaS +" "+horaS;
+        String fechaS = this.f+"";
+        String horaS = this.hs+"";
+        String res = this.m+" @ "+fechaS +" "+horaS;
         return res;
     }
 
