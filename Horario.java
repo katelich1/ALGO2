@@ -9,17 +9,17 @@ public class Horario {
     }
 
     public int hora() {
-        return h;
+        return this.h;
     }
 
     public int minutos() {
-        return m;
+        return this.m;
     }
 
     @Override
     public String toString() {
-        String horita = h+"";
-        String minutito = m+"";
+        String horita = this.h+"";
+        String minutito = this.m+"";
         String res = horita+":"+minutito;
         return res ;
     }
