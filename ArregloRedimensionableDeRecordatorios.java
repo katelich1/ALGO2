@@ -3,23 +3,26 @@ package aed;
 class ArregloRedimensionableDeRecordatorios {
     private Recordatorio[] arreglo;
     private int longitud;
+
     public ArregloRedimensionableDeRecordatorios() {
-        this.arreglo = new Recordatorio[longitud];
+        this.arreglo = new Recordatorio[0];
+        this.longitud=0;
         return ; 
     }
 
     public int longitud() {
-        return this.longitud;
+        return longitud;
     }
 
     public void agregarAtras(Recordatorio i) {
-        Recordatorio[] nuevo_arreglo = new Recordatorio[this.longitud+1];
-        for (int j=0;j<this.longitud;j++){
+        this.longitud=this.longitud+1;
+        Recordatorio[] nuevo_arreglo = new Recordatorio[this.longitud];
+        for (int j=0;j<this.longitud-1;j++){
             nuevo_arreglo[j]=this.arreglo[j];
         }
-        nuevo_arreglo[this.longitud]=i;
+        nuevo_arreglo[this.longitud-1]=i;
         this.arreglo=nuevo_arreglo;
-        this.longitud=this.longitud+1;
+        
     }
 
     public Recordatorio obtener(int i) {
@@ -27,12 +30,13 @@ class ArregloRedimensionableDeRecordatorios {
     }
 
     public void quitarAtras() {
-        Recordatorio[] modificado = new Recordatorio[this.longitud-1];
-        for (int i=0;i<(this.longitud-1);i++){
+        this.longitud=this.longitud-1;
+        Recordatorio[] modificado = new Recordatorio[this.longitud];
+        for (int i=0;i<this.longitud;i++){
             modificado[i]=this.arreglo[i];
         }
         this.arreglo=modificado;
-        this.longitud=this.longitud-1;
+        
     }
 
     public void modificarPosicion(int indice, Recordatorio valor) {
@@ -48,16 +52,20 @@ class ArregloRedimensionableDeRecordatorios {
     }
 
     public ArregloRedimensionableDeRecordatorios(ArregloRedimensionableDeRecordatorios vector) {
-      Recordatorio[] arr = new Recordatorio[vector.longitud];
+        this.longitud=vector.longitud;
+        this.arreglo= new Recordatorio[vector.longitud];
       for (int i=0;i<vector.longitud;i++){
-            arr[i]=vector.arreglo[i]; //no estoy haciendo una copia profunda? solo superficila? como lo arreglo? Tendria que meterme en cada elemento (cada recordatorio) y copiar su Fecha, Horario y Mensaje?
+            this.arreglo[i]=vector.obtener(i); 
       }
-      this.arreglo=arr;
-      this.longitud=vector.longitud;
+      this.longitud=vector.longitud();
+      
     }
 
     public ArregloRedimensionableDeRecordatorios copiar() {
-        ArregloRedimensionableDeRecordatorios retorno = new ArregloRedimensionableDeRecordatorios(this);
+        ArregloRedimensionableDeRecordatorios retorno = new ArregloRedimensionableDeRecordatorios();
+        for (int i=0;i<this.longitud;i++){
+            retorno.agregarAtras(this.arreglo[i]);
+        }
         return retorno;
 }
 }
