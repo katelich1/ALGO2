@@ -10,22 +10,18 @@ public class Agenda {
     }
 
     public void agregarRecordatorio(Recordatorio recordatorio) {
-        Recordatorio nuevoRecordatorio = new Recordatorio(recordatorio.mensaje(), this.fechaActual(), recordatorio.horario());
-        this.recordatorios.agregarAtras(nuevoRecordatorio);
-    }
-
-    private String imprimirPorLinea(ArregloRedimensionableDeRecordatorios rec) {
-        String res = "";
-         for (int i = 0; i < rec.longitud(); i++) {
-            Recordatorio recordatorio = rec.arreglo[i];
-            res += recordatorio.toString() + "\n";
-         }
-    return res;
+        recordatorios.agregarAtras(recordatorio);
     }
 
     @Override
     public String toString() {
-        return fecha.toString()+"\n=====\n"+imprimirPorLinea(this.recordatorios);
+        String string = new String(fechaActual()+"\n=====\n");
+        for (int i=0;i<this.recordatorios.longitud();i++){
+            if (fechaActual().equals(this.recordatorios.obtener(i).fecha())){
+                string += this.recordatorios.obtener(i)+"" + "\n";
+            }
+        }
+        return string;
     }
 
     public void incrementarDia() {
