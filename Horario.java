@@ -3,6 +3,7 @@ package aed;
 public class Horario {
     private int hora;
     private int minutos; 
+    
     public Horario(int hora, int minutos) {
         this.hora = hora;
         this.minutos = minutos;
