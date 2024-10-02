@@ -1,31 +1,28 @@
 package aed;
 
 public class Fecha {
-    private int elDia;
-    private int elMes;
+    private int dia;
+    private int mes;
     public Fecha(int dia, int mes) {
-        elDia = dia;
-        elMes = mes;
+        this.dia = dia;
+        this.mes = mes;
     }
 
     public Fecha(Fecha fecha) {
-        elDia=fecha.dia();
-        elMes=fecha.mes();
+        this.dia=fecha.dia();
+        this.mes=fecha.mes();
     }
 
     public Integer dia() {
-        return this.elDia;
+        return this.dia;
     }
 
     public Integer mes() {
-        return this.elMes;
+        return this.mes;
     }
 
     public String toString() {
-        String d=this.elDia+"";
-        String m=this.elMes+"";
-        String res = d+"/"+m;
-        return res;
+        return this.dia+"" +"/"+ this.mes+"";
     }
 
     @Override
@@ -36,19 +33,19 @@ public class Fecha {
             return false;
         }
         Fecha otraFecha = (Fecha) otra;
-        return (this.elDia == otraFecha.elDia && this.elMes==otraFecha.elMes);
+        return (this.dia == otraFecha.dia && this.mes==otraFecha.mes);
     }
 
     public void incrementarDia() {
-        if (this.elDia==diasEnMes(this.elMes)) {
-            this.elDia=1;
-            if (this elMes==12) {
-                this.elMes=1;
+        if (this.dia==diasEnMes(this.mes)) {
+            this.dia=1;
+            if (this.mes==12) {
+                this.mes=1;
             } else {
-                this.elMes++;
+                this.mes++;
             }
         } else {
-            this.elDia++;
+            this.dia++;
         }
     }
 
