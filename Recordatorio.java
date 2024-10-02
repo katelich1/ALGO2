@@ -16,7 +16,7 @@ public class Recordatorio {
     }
 
     public Fecha fecha() {
-        Fecha copia = new Fecha(this.fecha); //fecha es modificable x la funcion incrementar dia, asi q la tengo q copiar por el tema de Aliasing
+        Fecha copia = new Fecha(this.fecha);
         return copia;
     }
 
