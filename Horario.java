@@ -1,27 +1,24 @@
 package aed;
 
 public class Horario {
-    private int h;
-    private int m; 
+    private int hora;
+    private int minutos; 
     public Horario(int hora, int minutos) {
-        h = hora;
-        m = minutos;
+        this.hora = hora;
+        this.minutos = minutos;
     }
 
     public int hora() {
-        return this.h;
+        return this.hora;
     }
 
     public int minutos() {
-        return this.m;
+        return this.minutos;
     }
 
     @Override
     public String toString() {
-        String horita = this.h+"";
-        String minutito = this.m+"";
-        String res = horita+":"+minutito;
-        return res ;
+        return this.hora+""+":"+this.minutos+"" ;
     }
 
     @Override
@@ -32,6 +29,6 @@ public class Horario {
             return false;
         }
         Horario otroHora = (Horario) otro;
-        return (this.h == otroHora.h && this.m==otroHora.m);
+        return (this.hora == otroHora.hora && this.minutos==otroHora.minutos);
     }
 }
