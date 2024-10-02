@@ -1,35 +1,32 @@
 package aed;
 
 public class Recordatorio {
-    private String m;
-    private Fecha f;
-    private Horario hs;
+    private String mensaje;
+    private Fecha fecha;
+    private Horario horario;
 
     public Recordatorio(String mensaje, Fecha fecha, Horario horario) {
-        m = mensaje;
-        f=  new Fecha(fecha);
-        hs=  horario;
+        this.mensaje = mensaje;
+        this.fecha=  new Fecha(fecha);
+        this.horario=  horario;
     }
 
     public Horario horario() {
-        return this hs;
+        return this.horario;
     }
 
     public Fecha fecha() {
-        Fecha copia = new Fecha(f); //fecha es modificable x la funcion incrementar dia, asi q la tengo q copiar por el tema de Aliasing
+        Fecha copia = new Fecha(this.fecha); //fecha es modificable x la funcion incrementar dia, asi q la tengo q copiar por el tema de Aliasing
         return copia;
     }
 
     public String mensaje() {
-        return this.m;
+        return this.mensaje;
     }
 
     @Override
     public String toString() {
-        String fechaS = this.f+"";
-        String horaS = this.hs+"";
-        String res = this.m+" @ "+fechaS +" "+horaS;
-        return res;
+        return this.mensaje+" @ "+this.fecha+"" + " " + this.horario+"";
     }
 
     @Override
@@ -40,9 +37,7 @@ public class Recordatorio {
             return false;
         }
         Recordatorio otroRecordatorio = (Recordatorio) otro;
-        return (this.m == otroRecordatorio.m && this.hs.equals(otroRecordatorio.hs) && this.f.equals(otroRecordatorio.f));
+        return (this.mensaje == otroRecordatorio.mensaje && this.horario.equals(otroRecordatorio.horario) && this.fecha.equals(otroRecordatorio.fecha));
     }
 
 }
-
-
