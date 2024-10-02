@@ -3,6 +3,7 @@ package aed;
 public class Fecha {
     private int dia;
     private int mes;
+    
     public Fecha(int dia, int mes) {
         this.dia = dia;
         this.mes = mes;
