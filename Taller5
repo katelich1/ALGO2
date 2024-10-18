@@ -1,0 +1,120 @@
+package aed;
+
+import java.util.*;
+
+// Todos los tipos de datos "Comparables" tienen el método compareTo()
+// elem1.compareTo(elem2) devuelve un entero. Si es mayor a 0, entonces elem1 > elem2
+public class ABB<T extends Comparable<T>> implements Conjunto<T> {
+    private Nodo _raiz;
+    private int _cardinal;
+
+    private class Nodo {
+        T valor;
+        Nodo izq;
+        Nodo der;
+        Nodo padre;
+        Nodo (T v){
+            valor=v;
+            izq=null;
+            der=null;
+            padre=null;
+            }
+    }
+
+    public ABB() {
+        this._raiz=null;
+        this._cardinal=0;
+    }
+
+    public int cardinal() {
+        return this._cardinal;
+    }
+
+    public T minimo(){
+        if (this._cardinal==0){
+            return null;
+        } else {
+            Nodo actual = this._raiz;
+            while (actual.izq != null){
+                actual=actual.izq;
+            }
+            return actual;
+        }
+    }
+
+    public T maximo(){
+           if (this._cardinal==0){
+            return null;
+        } else {
+            Nodo actual = this._raiz;
+            while (actual.der != null){
+                actual=actual.der;
+            }
+            return actual;
+        }
+    }
+
+    public void insertar(T elem){
+        if (not(this.pertenece(elem))){
+            if (this._cardinal==0){
+                this._raiz.valor=elem;
+                this._cardinal=1;
+            } else {
+            Nodo actual = this._raiz;
+            Nodo padre = null;
+            while (actual.valor!=null){
+            if (actual.valor.compareTo(elem)>0) {
+                padre=actual;
+                actual=actual.izq;
+            } else {
+                padre=actual;
+                actual=actual.der;
+            }
+            }
+                Nodo nuevo_nodo = new Nodo(elem);
+                nuevo_nodo.padre=padre;
+                this._cardinal+=1
+            }
+
+        }
+    }
+
+    public boolean pertenece(T elem){
+            Nodo actual = this._raiz;
+            while (actual.valor!=null) {
+            if (actual.valor.compareTo(elem)==0){
+                return True;
+            } else if (actual.valor.compareTo(elem)>0) {
+                actual=actual.izq;
+            } else {
+                actual=actual.der;
+            }
+        }
+        return False;
+        }
+
+    public void eliminar(T elem){
+        throw new UnsupportedOperationException("No implementada aun");
+    }
+
+    public String toString(){
+        throw new UnsupportedOperationException("No implementada aun");
+    }
+
+    private class ABB_Iterador implements Iterador<T> {
+        private Nodo _actual;
+
+        public boolean haySiguiente() {            
+            throw new UnsupportedOperationException("No implementada aun");
+        }
+    
+        public T siguiente() {
+            throw new UnsupportedOperationException("No implementada aun");
+        }
+    }
+
+    public Iterador<T> iterador() {
+        return new ABB_Iterador();
+    }
+
+}
