@@ -1,0 +1,101 @@
+package aed;
+
+import java.util.*;
+
+// Todos los tipos de datos "Comparables" tienen el método compareTo()
+// elem1.compareTo(elem2) devuelve un entero. Si es mayor a 0, entonces elem1 > elem2
+public class ABB<T extends Comparable<T>> implements Conjunto<T> {
+    private Nodo raiz;
+    private int altura;
+    private int cardinal;
+
+    private class Nodo {
+        Nodo izq;
+        Nodo der;
+        Nodo padre;
+        T valor;
+        public Nodo(T valor) {
+            this.valor = valor;
+        }
+    }
+
+    public ABB() {
+        this.raiz = null;
+    }
+
+    public int cardinal() {
+        return this.cardinal;
+    }
+
+    public T minimo(){
+        Nodo actual = this.raiz;
+        while(actual != null){
+            padre = actual;
+            actual = actual.izq;
+        }
+        return padre.valor;
+    }
+
+    public T maximo(){
+        Nodo actual = this.raiz;
+        while (actual != null){
+            padre = actual;
+            actual = actual.der;
+        }
+        return padre.valor;
+    }
+
+    public void insertar(T elem){
+       Nodo actual = this.raiz;
+       Nodo nodoNuevo = new Nodo(elem);
+       padre = actual;
+       while (actual != null){
+            if (elem.valor < actual.valor){
+                padre = actual;
+                actual = actual.izq;
+            }else if (elem.valor > actual.valor){
+                padre = actual;
+                actual = actual.der;
+            }else{
+                return;
+            }
+        }
+        if (this.raiz == null){
+            this.raiz = nodoNuevo;
+       }
+        if (padre.valor < elem){
+            padre.der = nodoNuevo;
+        } else {
+            padre.izq = nodoNuevo;
+        }
+    }
+    
+    public boolean pertenece(T elem){
+        throw new UnsupportedOperationException("No implementada aun");
+    }
+
+    public void eliminar(T elem){
+        throw new UnsupportedOperationException("No implementada aun");
+    }
+
+    public String toString(){
+        throw new UnsupportedOperationException("No implementada aun");
+    }
+
+    private class ABB_Iterador implements Iterador<T> {
+        private Nodo _actual;
+
+        public boolean haySiguiente() {            
+            throw new UnsupportedOperationException("No implementada aun");
+        }
+    
+        public T siguiente() {
+            throw new UnsupportedOperationException("No implementada aun");
+        }
+    }
+
+    public Iterador<T> iterador() {
+        return new ABB_Iterador();
+    }
+
+}
