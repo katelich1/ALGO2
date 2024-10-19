@@ -55,14 +55,14 @@ public class ABB<T extends Comparable<T>> implements Conjunto<T> {
     }
 
     public void insertar(T elem){
-        if (not(this.pertenece(elem))){
+        if (!(this.pertenece(elem))){
             if (this._cardinal==0){
                 this._raiz.valor=elem;
                 this._cardinal=1;
             } else {
             Nodo actual = this._raiz;
             Nodo padre = null;
-            while (actual.valor!=null){
+            while (actual!=null){
             if (actual.valor.compareTo(elem)>0) {
                 padre=actual;
                 actual=actual.izq;
@@ -73,6 +73,11 @@ public class ABB<T extends Comparable<T>> implements Conjunto<T> {
             }
                 Nodo nuevo_nodo = new Nodo(elem);
                 nuevo_nodo.padre=padre;
+                if (elem.compareTo(padre.valor)>0){
+                    padre.der=nuevo_nodo;
+                } else {
+                    padre.izq=nuevo_nodo;
+                }
                 this._cardinal+=1
             }
 
@@ -81,20 +86,96 @@ public class ABB<T extends Comparable<T>> implements Conjunto<T> {
 
     public boolean pertenece(T elem){
             Nodo actual = this._raiz;
-            while (actual.valor!=null) {
+            while (actual!=null) {
             if (actual.valor.compareTo(elem)==0){
-                return True;
+                return true;
             } else if (actual.valor.compareTo(elem)>0) {
                 actual=actual.izq;
             } else {
                 actual=actual.der;
             }
         }
-        return False;
+        return false;
         }
 
     public void eliminar(T elem){
-        throw new UnsupportedOperationException("No implementada aun");
+         if (pertenece(elem)){
+            Nodo nodoActual = this._raiz;
+            while (nodoActual.valor != elem){
+                T elemActual = nodoActual.valor;
+                if (elem.compareTo(elemActual) < 0 ){
+                    nodoActual = nodoActual.izq;
+                }
+                if (elem.compareTo(elemActual) > 0 ){
+                    nodoActual = nodoActual.der;
+                }
+            }
+            Nodo padre = nodoActual.padre;
+            if (nodoActual.izq == null && nodoActual.der == null){ //caso hoja sin hijos
+                if (this._raiz.valor == elem){
+                    this._raiz = null;
+                }
+                else if (elem.compareTo(padre.valor) < 0){
+                    padre.izq = null;
+                }
+                else{
+                    padre.der = null;
+                }
+            }
+            else if (nodoActual.izq == null){ //caso hoja sin hijos a la izquierda
+                Nodo hijo = nodoActual.der;
+                if (this._raiz.valor == elem){
+                    this._raiz = hijo;
+                }
+                else if (elem.compareTo(padre.valor) < 0){
+                    padre.izq = hijo;
+                }
+                else{
+                    padre.der = hijo;
+                }
+                hijo.padre = padre;
+            }
+            else if (nodoActual.der == null){ //caso hoja sin hijos a la derecha
+                Nodo hijo = nodoActual.izq;
+                if (this._raiz.valor == elem){
+                    this._raiz = hijo;
+                }
+                else if (elem.compareTo(padre.valor) < 0){
+                    padre.izq = hijo;
+                }
+                else{
+                    padre.der = hijo;
+                }
+                hijo.padre = padre;
+            }
+            else{                               //caso con dos subarboles
+                Nodo iterNodo = nodoActual.der;
+                Nodo sucesor = nodoActual.der;
+                while (iterNodo != null){
+                    sucesor = iterNodo;
+                    iterNodo = iterNodo.izq;
+                }
+                if (this._raiz.valor == elem){
+                    this._raiz = sucesor;
+                }
+                else if (elem.compareTo(padre.valor) < 0){
+                    padre.izq = sucesor;
+                }
+                else{
+                    padre.der = sucesor;
+                }
+                sucesor.izq = nodoActual.izq;
+                nodoActual.izq.padre = sucesor;
+                nodoActual.der.padre = sucesor;
+                if (nodoActual.der != sucesor){
+                    sucesor.der = nodoActual.der;
+                    sucesor.padre.izq = null;
+                }
+                sucesor.padre = padre;
+                
+            } this._cardinal = this._cardinal - 1;
+         }
+    
     }
 
     public String toString(){
