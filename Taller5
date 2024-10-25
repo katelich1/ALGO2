@@ -1,7 +1,5 @@
 package aed;
 
-import java.util.*;
-
 // Todos los tipos de datos "Comparables" tienen el método compareTo()
 // elem1.compareTo(elem2) devuelve un entero. Si es mayor a 0, entonces elem1 > elem2
 public class ABB<T extends Comparable<T>> implements Conjunto<T> {
@@ -38,7 +36,7 @@ public class ABB<T extends Comparable<T>> implements Conjunto<T> {
             while (actual.izq != null){
                 actual=actual.izq;
             }
-            return actual;
+            return actual.valor;
         }
     }
 
@@ -50,14 +48,15 @@ public class ABB<T extends Comparable<T>> implements Conjunto<T> {
             while (actual.der != null){
                 actual=actual.der;
             }
-            return actual;
+            return actual.valor;
         }
     }
 
     public void insertar(T elem){
         if (!(this.pertenece(elem))){
             if (this._cardinal==0){
-                this._raiz.valor=elem;
+                Nodo nueva_raiz = new Nodo(elem);
+                this._raiz=nueva_raiz;
                 this._cardinal=1;
             } else {
             Nodo actual = this._raiz;
@@ -78,7 +77,7 @@ public class ABB<T extends Comparable<T>> implements Conjunto<T> {
                 } else {
                     padre.izq=nuevo_nodo;
                 }
-                this._cardinal+=1
+                this._cardinal+=1;
             }
 
         }
@@ -99,103 +98,133 @@ public class ABB<T extends Comparable<T>> implements Conjunto<T> {
         }
 
     public void eliminar(T elem){
-         if (pertenece(elem)){
+         if (this.pertenece(elem)){
             Nodo nodoActual = this._raiz;
-            while (nodoActual.valor != elem){
+            while (!nodoActual.valor.equals(elem)){
                 T elemActual = nodoActual.valor;
                 if (elem.compareTo(elemActual) < 0 ){
                     nodoActual = nodoActual.izq;
-                }
-                if (elem.compareTo(elemActual) > 0 ){
+                } else {
                     nodoActual = nodoActual.der;
                 }
             }
             Nodo padre = nodoActual.padre;
             if (nodoActual.izq == null && nodoActual.der == null){ //caso hoja sin hijos
-                if (this._raiz.valor == elem){
+                if (this._raiz.valor.equals(elem)){
                     this._raiz = null;
                 }
                 else if (elem.compareTo(padre.valor) < 0){
                     padre.izq = null;
-                }
-                else{
+                } else{
                     padre.der = null;
                 }
-            }
-            else if (nodoActual.izq == null){ //caso hoja sin hijos a la izquierda
-                Nodo hijo = nodoActual.der;
-                if (this._raiz.valor == elem){
-                    this._raiz = hijo;
-                }
-                else if (elem.compareTo(padre.valor) < 0){
-                    padre.izq = hijo;
-                }
-                else{
-                    padre.der = hijo;
-                }
-                hijo.padre = padre;
-            }
-            else if (nodoActual.der == null){ //caso hoja sin hijos a la derecha
-                Nodo hijo = nodoActual.izq;
-                if (this._raiz.valor == elem){
-                    this._raiz = hijo;
-                }
-                else if (elem.compareTo(padre.valor) < 0){
-                    padre.izq = hijo;
-                }
-                else{
-                    padre.der = hijo;
-                }
-                hijo.padre = padre;
-            }
-            else{                               //caso con dos subarboles
-                Nodo iterNodo = nodoActual.der;
-                Nodo sucesor = nodoActual.der;
-                while (iterNodo != null){
-                    sucesor = iterNodo;
-                    iterNodo = iterNodo.izq;
-                }
-                if (this._raiz.valor == elem){
-                    this._raiz = sucesor;
-                }
-                else if (elem.compareTo(padre.valor) < 0){
-                    padre.izq = sucesor;
-                }
-                else{
-                    padre.der = sucesor;
-                }
-                sucesor.izq = nodoActual.izq;
-                nodoActual.izq.padre = sucesor;
-                nodoActual.der.padre = sucesor;
-                if (nodoActual.der != sucesor){
-                    sucesor.der = nodoActual.der;
-                    sucesor.padre.izq = null;
-                }
-                sucesor.padre = padre;
-                
-            } this._cardinal = this._cardinal - 1;
-         }
+            }else{
+                Nodo sucesor;
+                if (nodoActual.izq == null) {
+                   sucesor = nodoActual.der;
+                   if (this._raiz.valor.equals(elem)) {
+                      this._raiz = sucesor;
+                   } else if (elem.compareTo(padre.valor) < 0) {
+                      padre.izq = sucesor;
+                   } else {
+                      padre.der = sucesor;
+                   }
+                   sucesor.padre = padre;
+                } else if (nodoActual.der == null) {
+                   sucesor = nodoActual.izq;
+                   if (this._raiz.valor.equals(elem)) {
+                      this._raiz = sucesor;
+                   } else if (elem.compareTo(padre.valor) < 0) {
+                      padre.izq = sucesor;
+                   } else {
+                      padre.der = sucesor;
+                   }
+                   sucesor.padre = padre;
+                } else {
+                   sucesor = this.sucesor(nodoActual);
+                   T valorSucesor = sucesor.valor;
+                   if (sucesor.padre.izq.equals(sucesor)) {
+                      sucesor.padre.izq = sucesor.der;
+                   } else {
+                      sucesor.padre.der = sucesor.der;
+                   }
     
-    }
+                   if (sucesor.der != null) {
+                      sucesor.der.padre = sucesor.padre;
+                   }
+    
+                   nodoActual.valor = valorSucesor;
+                }
+             }
+          }
+    
+          this._cardinal = this._cardinal - 1;
+       } 
 
     public String toString(){
-        throw new UnsupportedOperationException("No implementada aun");
+        if (this.cardinal()==0){
+        return "{}";
+        } else {
+            String res = "{";
+            Iterador<T> iter = this.iterador();
+            if (iter.haySiguiente()){
+                String valor=iter.siguiente() +"";
+                res+=valor;
+                while (iter.haySiguiente()){
+                    res+=",";
+                    res+=iter.siguiente()+"";
+                }
+            }
+            return res+="}";
+        }
     }
 
+    private Nodo sucesor(Nodo nodo){
+        if (nodo==null){
+            return null;
+        }
+        if (nodo.der !=null){
+            Nodo res=nodo.der;
+            while (res.izq !=null){
+                res=res.izq;
+            }
+            return res;
+        } else {
+            Nodo res=nodo.padre;
+            while (res !=null && res.der.valor.equals(nodo.valor)){
+                nodo=res;
+                res=res.padre;
+            }
+            return res;
+        }
+    }
     private class ABB_Iterador implements Iterador<T> {
-        private Nodo _actual;
+        private Nodo _actual=obtenerMin(_raiz);
 
-        public boolean haySiguiente() {            
-            throw new UnsupportedOperationException("No implementada aun");
+        public boolean haySiguiente() {    
+            return _actual!=null;        
+           
         }
     
         public T siguiente() {
-            throw new UnsupportedOperationException("No implementada aun");
+            if (!haySiguiente()){
+                return null;
+            }else {
+                T valor_actual=_actual.valor;
+                _actual=sucesor(_actual);
+                return valor_actual;
+            }
         }
+     
+        private Nodo obtenerMin (Nodo nodo){
+            while (nodo!=null && nodo.izq != null){
+                    nodo=nodo.izq;
+                }
+                return nodo;
+            }
     }
 
     public Iterador<T> iterador() {
         return new ABB_Iterador();
     }
-
 }
